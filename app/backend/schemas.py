@@ -26,6 +26,7 @@ class Genero(BaseModel):
     quantidade: int = None
 
 
-class Mangaka(BaseModel):
+class Funcionario(BaseModel):
     id: str
     nome: str
+    ocupacaoes: list[str] = None
