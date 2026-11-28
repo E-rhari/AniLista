@@ -30,3 +30,21 @@ Para instalar todas as bibliotecas necessárias para o projeto, execute o comand
 ```bash
 pip install -r requirements.txt
 ```
+
+## Execução
+
+### Backend
+
+Para executar o backend, é necessário utilizar o uvicorn. Para isso, siga as instruções abaixo:
+
+1. Vá para o diretório `/app/backend/`
+2. Execute:
+```bash
+uvicorn main:app --reload
+```
+E pronto. Para testar, acesse `http://127.0.0.1:8000/status` ou `http://127.0.0.1:8000/` no seu navegador. Se você não ver nenhuma mensagem de erro, está tudo certo!
+
+
+## Documentação
+
+Além desse `readme.md`, você pode acessar uma documentação automatizada da API em `http://127.0.0.1:8000/docs`.
