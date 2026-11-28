@@ -21,14 +21,14 @@ async def status():
     return {"mensagem": "Ok"}
 
 
-@app.get("/midia/ranque/avaliacao", tags=['midia', 'ranque'], response_model=list[Midia])
+@app.get("/midia/avaliacao", tags=['midia', 'ranque'], response_model=list[Midia])
 async def ranqueAvaliacaoMidias():
     """Avaliação média de uma mídia, incluindo os nunca listados"""
     query = createAvaliacaoMidiaQuery(ranque=True)
     rows = db.query(query)
     return rows
 
-@app.get("/midia/{id_midia}/avaliacao", tags=['midia', 'parametrizado'], response_model=Midia)
+@app.get("/midia/avaliacao/{id_midia}", tags=['midia', 'parametrizado'], response_model=Midia)
 async def avaliacaoMidia(id_midia:int):
     """Avaliação média de uma mídia, incluindo os nunca listados"""
     query = createAvaliacaoMidiaQuery(search_id=True)
@@ -37,14 +37,29 @@ async def avaliacaoMidia(id_midia:int):
     return rows
 
 
-@app.get("/midia/ranque/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
+# Outra possibilidade, que mistura os dois:
+# Eu preferi fazer dois separados pela legibilidade.
+# @app.get("/midia/avaliacao/{id_midia}", tags=['midia', 'parametrizado'], response_model=Midia|list[Midia])
+# async def avaliacaoMidia(id_midia:int|str):
+#     """Avaliação média de uma mídia, incluindo os nunca listados"""
+#     params = []
+#     if id_midia=="ranque":
+#         query = createAvaliacaoMidiaQuery(ranque=True)
+#     else:
+#         query = createAvaliacaoMidiaQuery(search_id=True)
+#         params.append(id_midia)
+#     rows = db.query(query, tuple(params))
+#     return rows
+
+
+@app.get("/midia/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
 async def raquePopularidadeMidias():
     """Ranqueamento das mídias mais populares"""
     query = createPopularidadeMidiaQuery(ranque=True)
     rows = db.query(query)
     return rows
 
-@app.get("/midia/{id_midia}/popularidade", tags=['midia', 'parametrizado'], response_model=list[Midia])
+@app.get("/midia/popularidade/{id_midia}", tags=['midia', 'parametrizado'], response_model=list[Midia])
 async def raquePopularidadeMidias(id_midia:int):
     """Popularidade de uma mídia"""
     query = createPopularidadeMidiaQuery(search_id=True)
@@ -53,14 +68,14 @@ async def raquePopularidadeMidias(id_midia:int):
     return rows
     
 
-@app.get("/estudio/ranque/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
+@app.get("/estudio/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
 async def ranquePopularidadeEstudio():
     """Ranqueamento dos estúdios mais populares"""
     query = createPopularidadeEstudioQuery(ranque=True)
     rows = db.query(query)
     return rows
 
-@app.get("/estudio/{id_estudio}/popularidade", tags=['midia', 'parametrizado'], response_model=list[Midia])
+@app.get("/estudio/popularidade/{id_estudio}", tags=['midia', 'parametrizado'], response_model=list[Midia])
 async def ranquePopularidadeEstudio(id_estudio):
     """Ranqueamento dos estúdios mais populares"""
     query = createPopularidadeEstudioQuery(search_id=True)
@@ -69,14 +84,14 @@ async def ranquePopularidadeEstudio(id_estudio):
     return rows
 
 
-@app.get("/midia/genero/ranque/quantidade", tags=['midia', 'genero', 'ranque'], response_model=list[Genero])
+@app.get("/midia/genero/quantidade", tags=['midia', 'genero', 'ranque'], response_model=list[Genero])
 async def quantidadePorGenero():
     """Quantidade de mídias por gênero"""
     query = createQuantidadeGeneroQuery(ranque=True)
     rows = db.query(query)
     return rows
 
-@app.get("/midia/genero/{nome_genero}/quantidade", tags=['midia', 'genero', 'parametrizado'], response_model=list[Genero])
+@app.get("/midia/genero/quantidade/{nome_genero}", tags=['midia', 'genero', 'parametrizado'], response_model=list[Genero])
 async def quantidadePorGenero(nome_genero:str):
     """Quantidade de mídias por gênero"""
     query = createQuantidadeGeneroQuery(search_genero=True)

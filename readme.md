@@ -37,8 +37,9 @@ pip install -r requirements.txt
 
 Para executar o backend, é necessário utilizar o uvicorn. Para isso, siga as instruções abaixo:
 
-1. Vá para o diretório `/app/backend/`
-2. Execute:
+1. Ative o ambiente virtual
+2. Vá para o diretório `/app/backend/`
+3. Execute:
 ```bash
 uvicorn main:app --reload
 ```
