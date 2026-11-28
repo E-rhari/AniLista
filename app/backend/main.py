@@ -16,12 +16,12 @@ async def root():
     return {"mensagem": "Bem-vindo à AniLista!"}
 
 @app.get("/status", tags=['debug'])
-def status():
+async def status():
     return {"mensagem": "Ok"}
 
 
 @app.get("/midia/{id_midia}/avaliacao", tags=['midia', 'parametrizado'], response_model=Midia)
-def avaliacaoMidia(id_midia:int):
+async def avaliacaoMidia(id_midia:int):
     """Avaliação média de uma mídia, incluindo os nunca listados"""
     query = """ select id, avg(avaliacao) as media
                         from midia
@@ -34,7 +34,7 @@ def avaliacaoMidia(id_midia:int):
 
 
 @app.get("/midia/ranque/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
-def raquePopularidadeMidias():
+async def raquePopularidadeMidias():
     """Ranqueamento das mídias mais populares"""
     query = """ select ingles, romaji, count(id) as popular
                     from midia
@@ -48,7 +48,7 @@ def raquePopularidadeMidias():
     
 
 @app.get("/estudio/ranque/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
-def ranquePopularidadeEstudio():
+async def ranquePopularidadeEstudio():
     """Ranqueamento dos estúdios mais populares"""
     query = """ select nome, sum(popular) as popular
                     from (select id, count(id) as popular
@@ -66,7 +66,7 @@ def ranquePopularidadeEstudio():
 
 
 @app.get("/midia/genero/todos/quantidade", tags=['midia', 'genero', 'ranque'], response_model=list[Genero])
-def quantidadePorGenero():
+async def quantidadePorGenero():
     """Quantidade de mídias por gênero"""
     query = """select genero, count(id) as quantidade
                     from Midia
@@ -74,4 +74,23 @@ def quantidadePorGenero():
                     group by genero;
             """
     rows = db.query(query)
+    return rows
+
+
+@app.get("/funcionario/naoVisto/{id_usuario}", tags=['funcionario', 'parametrizado'], response_model=Funcionario)
+async def funcionarioNaoVisto(id_usuario:int):
+    query = """ select distinct nome
+                    from funcionario
+                        join trabalho on funcionario.id=trabalho.id_funcionario
+                        join ocupacao on funcionario.id=ocupacao.id_funcionario
+                    where ocupacao='Mangaka'
+                        and id_midia not in (
+                                select midia.id
+                                    from midia
+                                        join lista on midia.id=id_midia
+                                        join usuario on id_usuario=usuario.id
+                                    where usuario.id=%s);
+            """
+    params = (id_usuario,)
+    rows = db.query(query, params)
     return rows
