@@ -2,7 +2,8 @@
 def createAvaliacaoMidiaQuery(ranque:bool=False, search_id:bool=False):
     base =  """select id, ingles, romaji, avg(avaliacao) as media
                     from midia
-                        left join lista on id=id_midia"""
+                        left join lista on id=lista.id_midia
+                        join titulo on id=titulo.id_midia"""
     if search_id:
         base += " where id_midia=%s"
     
@@ -19,9 +20,9 @@ def createPopularidadeMidiaQuery(ranque:bool=False, search_id:bool=False):
                         join lista on id=lista.id_midia
                         join titulo on id=titulo.id_midia"""
     if search_id:
-        base += " where id_midia=%s"
+        base += " where lista.id_midia=%s"
     if ranque:
-        base += """ group by id_midia
+        base += """ group by lista.id_midia
                     order by popular desc"""
     base += ";"
     return base

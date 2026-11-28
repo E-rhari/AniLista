@@ -106,7 +106,7 @@ async def funcionarioNaoVisto(id_usuario:int, ocupacao:str):
                     from funcionario
                         join trabalho on funcionario.id=trabalho.id_funcionario
                         join ocupacao on funcionario.id=ocupacao.id_funcionario
-                    where ocupacao='Mangaka'
+                    where ocupacao=%s
                         and id_midia not in (
                                 select midia.id
                                     from midia

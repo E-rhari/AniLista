@@ -1,14 +1,15 @@
 select id, ingles, romaji, avg(avaliacao) as media
     from midia
-        left join lista on id=id_midia
+        left join lista on id=lista.id_midia
+        join titulo on id=titulo.id_midia
     group by id
     order by media desc;
 
 select id, ingles, romaji, avg(avaliacao) as media
     from midia
-        left join lista on id=id_midia
-    where id_midia=%s;
-
+        left join lista on id=lista.id_midia
+        join titulo on id=titulo.id_midia
+    where lista.id_midia=%s;
 
 
 select ingles, romaji, count(id) as popular
