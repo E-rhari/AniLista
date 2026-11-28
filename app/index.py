@@ -5,6 +5,6 @@ from requests import request
 prefix = "http://127.0.0.1:8000"
 
 
-r = request("GET", prefix+"/midia/genero/todos/quantidade")
+r = request("GET", prefix+"/midia/ranque/avaliacao")
 print(r)
 print(r.content)
