@@ -11,6 +11,10 @@ def connect_db():
     )
     return cnx
 
+def decimal_to_float(row):
+    
+    return 
+
 def query(cnx, command, params=()):
     if(not cnx):
         return -1

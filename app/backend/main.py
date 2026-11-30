@@ -35,7 +35,7 @@ async def avaliacaoMidia(id_midia:int):
     query = createAvaliacaoMidiaQuery(search_id=True)
     params = (id_midia,)
     rows = db.query(cnx,query, params)
-    return rows
+    return rows[0]
 
 
 # Outra possibilidade, que mistura os dois:
@@ -69,20 +69,20 @@ async def raquePopularidadeMidias(id_midia:int):
     return rows
     
 
-@app.get("/estudio/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
+@app.get("/estudio/popularidade", tags=['midia', 'ranque'], response_model=list[Estudio])
 async def ranquePopularidadeEstudio():
     """Ranqueamento dos estúdios mais populares"""
     query = createPopularidadeEstudioQuery(ranque=True)
     rows = db.query(cnx,query)
     return rows
 
-@app.get("/estudio/popularidade/{id_estudio}", tags=['midia', 'parametrizado'], response_model=list[Midia])
+@app.get("/estudio/popularidade/{id_estudio}", tags=['midia', 'parametrizado'], response_model=Estudio)
 async def ranquePopularidadeEstudio(id_estudio):
     """Ranqueamento dos estúdios mais populares"""
     query = createPopularidadeEstudioQuery(search_id=True)
     params = (id_estudio,)
     rows = db.query(cnx,query, params)
-    return rows
+    return rows[0]
 
 
 @app.get("/midia/genero/quantidade", tags=['midia', 'genero', 'ranque'], response_model=list[Genero])
@@ -101,9 +101,9 @@ async def quantidadePorGenero(nome_genero:str):
     return rows
 
 
-@app.get("/funcionario/{ocupacao}/naoVisto/{id_usuario}", tags=['funcionario', 'parametrizado'], response_model=Funcionario)
+@app.get("/funcionario/{ocupacao}/naoVisto/{id_usuario}", tags=['funcionario', 'parametrizado'], response_model=list[Funcionario])
 async def funcionarioNaoVisto(id_usuario:int, ocupacao:str):
-    query = """ select distinct nome
+    query = """ select distinct funcionario.id as id, nome, ocupacao
                     from funcionario
                         join trabalho on funcionario.id=trabalho.id_funcionario
                         join ocupacao on funcionario.id=ocupacao.id_funcionario
@@ -113,7 +113,8 @@ async def funcionarioNaoVisto(id_usuario:int, ocupacao:str):
                                     from midia
                                         join lista on midia.id=id_midia
                                         join usuario on id_usuario=usuario.id
-                                    where usuario.id=%s);
+                                    where usuario.id=%s)
+                    order by nome;
             """
     params = (ocupacao, id_usuario)
     rows = db.query(cnx,query, params)
