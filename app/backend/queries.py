@@ -49,8 +49,8 @@ def createPopularidadeEstudioQuery(ranque:bool=False, search_id:bool=False):
 
 def createQuantidadeGeneroQuery(ranque:bool=False, search_genero:bool=False):
     base = """  select genero, count(id) as quantidade
-                    from Midia
-                        join Genero on id=id_midia"""
+                    from midia
+                        join genero on id=id_midia"""
     if search_genero:
         base += " where genero=%s"
     if ranque:
