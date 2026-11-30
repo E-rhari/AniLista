@@ -1,21 +1,21 @@
 
 def createAvaliacaoMidiaQuery(ranque:bool=False, search_id:bool=False):
-    base =  """select id, ingles, romaji, avg(avaliacao) as media
+    base =  """select id, ingles, romaji, avg(avaliacao) as avaliacao
                     from midia
                         left join lista on id=lista.id_midia
                         join titulo on id=titulo.id_midia"""
     if search_id:
-        base += " where id_midia=%s"
+        base += " where id=%s"
     
     if ranque:
         base += """ group by id
-                    order by media desc"""
+                    order by avaliacao desc"""
     base += ";"
     return base
 
 
 def createPopularidadeMidiaQuery(ranque:bool=False, search_id:bool=False):
-    base = """select ingles, romaji, count(id) as popular
+    base = """select id, ingles, romaji, count(id) as popularidade
                     from midia
                         join lista on id=lista.id_midia
                         join titulo on id=titulo.id_midia"""
@@ -23,13 +23,13 @@ def createPopularidadeMidiaQuery(ranque:bool=False, search_id:bool=False):
         base += " where lista.id_midia=%s"
     if ranque:
         base += """ group by lista.id_midia
-                    order by popular desc"""
+                    order by popularidade desc"""
     base += ";"
     return base
 
 
 def createPopularidadeEstudioQuery(ranque:bool=False, search_id:bool=False):
-    base = """  select nome, sum(popular) as popular
+    base = """  select id_estudio as id, nome, sum(popular) as popularidade
                     from (select id, count(id) as popular
                             from midia
                                 join lista on id=lista.id_midia
@@ -42,19 +42,19 @@ def createPopularidadeEstudioQuery(ranque:bool=False, search_id:bool=False):
         base += " where id_estudio=%s"
     if ranque:
         base += """ group by id_estudio
-                    order by popular desc"""
+                    order by popularidade desc"""
     base += ";"
     return base
 
 
 def createQuantidadeGeneroQuery(ranque:bool=False, search_genero:bool=False):
     base = """  select genero, count(id) as quantidade
-                    from Midia
-                        join Genero on id=id_midia"""
+                    from midia
+                        join genero on id=id_midia"""
     if search_genero:
         base += " where genero=%s"
     if ranque:
         base += """ group by genero
-                    order by quantidade"""
+                    order by quantidade desc"""
     base += ";"
     return base

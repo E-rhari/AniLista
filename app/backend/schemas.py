@@ -9,8 +9,8 @@ from typing import Optional
 
 class Midia(BaseModel):
     id: int
-    tituloIngles: str
-    tituloRomaji: str
+    ingles: str
+    romaji: str
     avaliacao: float = None
     popularidade: int = None
 
@@ -27,6 +27,6 @@ class Genero(BaseModel):
 
 
 class Funcionario(BaseModel):
-    id: str
+    id: int
     nome: str
-    ocupacaoes: list[str] = None
+    ocupacao: list[str]|str = None
