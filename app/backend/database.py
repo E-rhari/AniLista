@@ -16,16 +16,17 @@ def query(cnx, command, params=()):
         return -1
 
     try:
-        cur = cnx.cursor()
+        cur = cnx.cursor(dictionary=True)
         cur.execute(command, params)                #"select id, formato, data_inicio, data_fim, status from midia limit 10")
-        result = []
+        result = [] #cur.fetchall()
         while(1):
             row = cur.fetchmany()
             if(not row):
                 break
-            result.append(row)
+            result.append(row[0])
             print("{0}".format(row[0]))
 
+        print (result)
         return result
 
     except mysql.connector.Error as err:
@@ -50,5 +51,5 @@ def close_db(cnx):
 
 
 #cnx = connect_db()
-#par_query(cnx, "select id, formato, data_inicio, data_fim, status from midia where #status = %s limit %s", ("RELEASING\r",10))
-#   close_db(cnx)
+#query(cnx, "select id, formato, data_inicio, data_fim, status from midia where status = %s limit %s", ("RELEASING\r",10))
+#close_db(cnx)
