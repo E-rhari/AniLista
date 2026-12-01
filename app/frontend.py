@@ -18,12 +18,22 @@ st.set_page_config(
 
 def Home():
     st.markdown('''
-    # Anilista  
+    # Anilista
+    O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada ao objeto, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar. No entanto nosso site utiliza uma API própria para a coleta dos dados usados, que são armazenados localmente na máquina do usuário.
+    Tal recorte é possível ver pela modelagem conceitual abaixo:
+    ''')
+    st.image(image=BASE_DIR + "/Conceitual.png")
+    st.markdown('''
+        Já aqui está o modelo lógico:
+        ''')
+    st.image(image=BASE_DIR + "/Logico.png")
+    st.markdown('''
     ### Equipe:  
     Caio Henrique, Cláudio Eduardo, Evandro Rhari e Pedro Binoto 
     ### Ferramentas:  
-    Backend: fastapi, sql, ...  
-    frontend: streamlit  
+    Backend: fastapi e mysql.connector
+    frontend: streamlit e requests
+    Estes são os link do banco de dados original: https://anilist.co/home e sua documentação: https://docs.anilist.co/reference/
     ''')
 
 def Consultas():
