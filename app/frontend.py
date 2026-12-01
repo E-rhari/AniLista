@@ -1,8 +1,5 @@
 import streamlit as st
-import pandas as pd
-import numpy as np
 from requests import request
-from os import listdir
 from pathlib import Path
 
 BASE_DIR = str(Path(__file__).resolve().parent.parent)
@@ -17,24 +14,27 @@ st.set_page_config(
 )
 
 def Home():
-    st.markdown('''
-    # Anilista
-    O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada à grafo, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar.
-    Tal recorte é possível ver pela modelagem conceitual abaixo:
-    ''')
-    st.image(image=BASE_DIR + "/Conceitual.png", width= 1000)
-    st.markdown('''
-        Já aqui está o modelo lógico:
+    tabs = st.tabs(['Introdução', 
+            'Modelo Conceitual', 
+            'Modelo Lógico'])
+    with tabs[0]:
+        st.markdown('''
+        # Anilista
+        O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada à grafo, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar.
         ''')
-    st.image(image=BASE_DIR + "/Logico.png", width= 1000)
-    st.markdown('''
-    ### Equipe:  
-    Caio Henrique, Cláudio Eduardo, Evandro Rhari e Pedro Binoto 
-    ### Ferramentas:  
-    Backend: fastapi e mysql.connector
-    frontend: streamlit e requests
-    Estes são os link do banco de dados original: https://anilist.co/home e sua documentação: https://docs.anilist.co/reference/
-    ''')
+        st.markdown('''
+        ### Equipe:  
+        Caio Henrique, Cláudio Eduardo, Evandro Rhari e Pedro Binoto 
+        ### Ferramentas:  
+        Backend: fastapi e mysql.connector   
+        frontend: streamlit e requests   
+        ### Links:
+        Estes são os link do banco de dados original: https://anilist.co/home e sua documentação: https://docs.anilist.co/reference/
+        ''')
+    with tabs[1]:
+        st.image(image=BASE_DIR + "/Conceitual.png")
+    with tabs[2]:
+        st.image(image=BASE_DIR + "/Logico.png")
 
 def Consultas():
     st.markdown('''
