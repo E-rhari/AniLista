@@ -1,6 +1,6 @@
 
 def createAvaliacaoMidiaQuery(ranque:bool=False, search_id:bool=False):
-    base =  """select id, ingles, romaji, avg(avaliacao) as avaliacao
+    base =  """select id, ingles, romaji, imagem, avg(avaliacao) as avaliacao
                     from midia
                         left join lista on id=lista.id_midia
                         join titulo on id=titulo.id_midia"""
@@ -58,3 +58,19 @@ def createQuantidadeGeneroQuery(ranque:bool=False, search_genero:bool=False):
                     order by quantidade desc"""
     base += ";"
     return base
+
+
+def createFuncionarioNãoVistoQuery():
+    return """ select distinct funcionario.id as id, nome, ocupacao, imagem
+                    from funcionario
+                        join trabalho on funcionario.id=trabalho.id_funcionario
+                        join ocupacao on funcionario.id=ocupacao.id_funcionario
+                    where ocupacao=%s
+                        and id_midia not in (
+                                select midia.id
+                                    from midia
+                                        join lista on midia.id=id_midia
+                                        join usuario on id_usuario=usuario.id
+                                    where usuario.id=%s)
+                    order by nome;
+            """;

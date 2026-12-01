@@ -11,6 +11,7 @@ class Midia(BaseModel):
     id: int
     ingles: str
     romaji: str
+    imagem: str
 
 class PopularidadeMidia(Midia):
     popularidade: int = 0
@@ -36,3 +37,4 @@ class Funcionario(BaseModel):
     id: int
     nome: str
     ocupacao: list[str]|str = None
+    imagem: str

@@ -105,19 +105,7 @@ async def quantidadePorGenero(nome_genero:str):
 
 @app.get("/funcionario/{ocupacao}/naoVisto/{id_usuario}", tags=['funcionario', 'parametrizado'], response_model=list[Funcionario])
 async def funcionarioNaoVisto(id_usuario:int, ocupacao:str):
-    query = """ select distinct funcionario.id as id, nome, ocupacao
-                    from funcionario
-                        join trabalho on funcionario.id=trabalho.id_funcionario
-                        join ocupacao on funcionario.id=ocupacao.id_funcionario
-                    where ocupacao=%s
-                        and id_midia not in (
-                                select midia.id
-                                    from midia
-                                        join lista on midia.id=id_midia
-                                        join usuario on id_usuario=usuario.id
-                                    where usuario.id=%s)
-                    order by nome;
-            """
+    query = createFuncionarioNãoVistoQuery()
     params = (ocupacao, id_usuario)
     rows = db.query(cnx,query, params)
     return rows

@@ -53,5 +53,7 @@ def Consultas():
             dados=resposta.json()
             st.write(dados)
 
+st.image("https://s4.anilist.co/file/anilistcdn/staff/large/n121386-AgNKFg4HtZy5.jpg")
+
 pages = st.navigation([Home, Consultas])
 pages.run()
