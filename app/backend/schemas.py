@@ -11,19 +11,25 @@ class Midia(BaseModel):
     id: int
     ingles: str
     romaji: str
-    avaliacao: float = None
-    popularidade: int = None
+
+class PopularidadeMidia(Midia):
+    popularidade: int = 0
+
+class AvaliacaoMidia(Midia):
+    avaliacao: Optional[float] = None
 
 
 class Estudio(BaseModel):
     id: int
     nome: str
-    popularidade: int = None
+
+class PopularidadeEstudio(Estudio):
+    popularidade: int = 0
 
 
 class Genero(BaseModel):
     genero: str
-    quantidade: int = None
+    quantidade: int = 0
 
 
 class Funcionario(BaseModel):

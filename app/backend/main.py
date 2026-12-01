@@ -22,19 +22,20 @@ async def status():
     return {"mensagem": "Ok"}
 
 
-@app.get("/midia/avaliacao", tags=['midia', 'ranque'], response_model=list[Midia])
+@app.get("/midia/avaliacao", tags=['midia', 'ranque'], response_model=list[AvaliacaoMidia])
 async def ranqueAvaliacaoMidias():
     """Avaliação média de uma mídia, incluindo os nunca listados"""
     query = createAvaliacaoMidiaQuery(ranque=True)
     rows = db.query(cnx,query)
     return rows
 
-@app.get("/midia/avaliacao/{id_midia}", tags=['midia', 'parametrizado'], response_model=Midia)
+@app.get("/midia/avaliacao/{id_midia}", tags=['midia', 'parametrizado'], response_model=AvaliacaoMidia)
 async def avaliacaoMidia(id_midia:int):
     """Avaliação média de uma mídia, incluindo os nunca listados"""
     query = createAvaliacaoMidiaQuery(search_id=True)
     params = (id_midia,)
     rows = db.query(cnx,query, params)
+    row = rows[0]
     return rows[0]
 
 
@@ -53,30 +54,31 @@ async def avaliacaoMidia(id_midia:int):
 #     return rows
 
 
-@app.get("/midia/popularidade", tags=['midia', 'ranque'], response_model=list[Midia])
+@app.get("/midia/popularidade", tags=['midia', 'ranque'], response_model=list[PopularidadeMidia])
 async def raquePopularidadeMidias():
     """Ranqueamento das mídias mais populares"""
     query = createPopularidadeMidiaQuery(ranque=True)
     rows = db.query(cnx,query)
     return rows
 
-@app.get("/midia/popularidade/{id_midia}", tags=['midia', 'parametrizado'], response_model=list[Midia])
+@app.get("/midia/popularidade/{id_midia}", tags=['midia', 'parametrizado'], response_model=PopularidadeMidia)
 async def raquePopularidadeMidias(id_midia:int):
     """Popularidade de uma mídia"""
     query = createPopularidadeMidiaQuery(search_id=True)
     params = (id_midia, )
     rows = db.query(cnx,query, params)
-    return rows
+    row = rows[0]
+    return row
     
 
-@app.get("/estudio/popularidade", tags=['midia', 'ranque'], response_model=list[Estudio])
+@app.get("/estudio/popularidade", tags=['midia', 'ranque'], response_model=list[PopularidadeEstudio])
 async def ranquePopularidadeEstudio():
     """Ranqueamento dos estúdios mais populares"""
     query = createPopularidadeEstudioQuery(ranque=True)
     rows = db.query(cnx,query)
     return rows
 
-@app.get("/estudio/popularidade/{id_estudio}", tags=['midia', 'parametrizado'], response_model=Estudio)
+@app.get("/estudio/popularidade/{id_estudio}", tags=['midia', 'parametrizado'], response_model=PopularidadeEstudio)
 async def ranquePopularidadeEstudio(id_estudio):
     """Ranqueamento dos estúdios mais populares"""
     query = createPopularidadeEstudioQuery(search_id=True)

@@ -39,29 +39,19 @@ def Consultas():
     option = st.selectbox("Basta selecionar a caixa abaixo qual é a desejada e se deseja uma consulta única ou um rank.",consultas)
 
 
-    # if option == consultas[4]:
-    #     with st.form("form_funcionario_user"):
-    #         ocupacao = st.text_input("Digite a ocupação do funcionário.")
-    #         id_usuario = st.text_input("Digite o id do usuário.")
-    #         consultar = st.form_submit_button("Consultar")
-    #     if consultar:
-    #         resposta = requests.request('GET', prefix+f"/funcionario/{ocupacao}/naoVisto/{id_usuario}")
+    if option == consultas[4]:
+        with st.form("form_funcionario_user"):
+            ocupacao = st.text_input("Digite a ocupação do funcionário.")
+            id_usuario = st.text_input("Digite o id do usuário.")
+            consultar = st.form_submit_button("Consultar")
+        if consultar:
+            resposta = requests.request('GET', prefix+f"/funcionario/{ocupacao}/naoVisto/{id_usuario}")
 
-    #         st.write("Status:", resposta.status_code)
-    #         st.write("Conteúdo:", resposta.text)
-    #         st.write("Content-Type:", resposta.headers.get("Content-Type"))
-    #         dados=resposta.json()
-    #         st.write(dados)
+            st.write("Status:", resposta.status_code)
+            st.write("Conteúdo:", resposta.text)
+            st.write("Content-Type:", resposta.headers.get("Content-Type"))
+            dados=resposta.json()
+            st.write(dados)
 
-def Dados_Brutos():
-    st.markdown('''
-    # Dados brutos
-    Página para fácil acesso dos dados brutos requisitados da anilist usados para a realização do trabalho
-    ''')
-    data_path = listdir(BASE_DIR + "/data")
-    option = st.selectbox("escolha o csv", data_path)
-    db = pd.read_csv(BASE_DIR + "/data/" + option)
-    st.dataframe(db)
-
-pages = st.navigation([Home, Consultas, Dados_Brutos])
+pages = st.navigation([Home, Consultas])
 pages.run()

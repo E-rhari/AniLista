@@ -14,8 +14,10 @@ def connect_db():
 
 def decimal_to_float(row):
     for key, value in row.items():
+        # print(value, type(value))
         if isinstance(value, Decimal):
             row[key] = float(value)
+    return row
 
 def query(cnx, command, params=()):
     if(not cnx):
@@ -23,16 +25,16 @@ def query(cnx, command, params=()):
 
     try:
         cur = cnx.cursor(dictionary=True)
-        cur.execute(command, params)                #"select id, formato, data_inicio, data_fim, status from midia limit 10")
+        cur.execute(command, params)                
         result = [] #cur.fetchall()
         while(1):
             row = cur.fetchmany()
             if(not row):
                 break
 
-            decimal_to_float(row)
-            result.append(row[0])
-            print("{0}".format(row[0]))
+            row = decimal_to_float(row[0])
+            result.append(row)
+            print("{0}".format(row))
 
         print (result)
         return result
