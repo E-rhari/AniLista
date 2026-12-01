@@ -1,4 +1,5 @@
 from queries import *
+from decimal import Decimal
 import mysql.connector
 
 def connect_db():
@@ -12,8 +13,9 @@ def connect_db():
     return cnx
 
 def decimal_to_float(row):
-    
-    return 
+    for key, value in row.items():
+        if isinstance(value, Decimal):
+            row[key] = float(value)
 
 def query(cnx, command, params=()):
     if(not cnx):
@@ -27,6 +29,8 @@ def query(cnx, command, params=()):
             row = cur.fetchmany()
             if(not row):
                 break
+
+            decimal_to_float(row)
             result.append(row[0])
             print("{0}".format(row[0]))
 
