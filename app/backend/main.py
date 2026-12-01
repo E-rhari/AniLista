@@ -130,7 +130,7 @@ async def quantidadePorGenero(nome_genero:str):
 @app.get("/funcionario/{ocupacao}/naoVisto/{id_usuario}", tags=['funcionario', 'parametrizado'], response_model=list[Funcionario])
 async def funcionarioNaoVisto(id_usuario:int, ocupacao:str):
     """Encontra todos os funcionario de uma dada ocupação cujo nenhum dos trabalhos está na lista do usuário"""
-    query = createFuncionarioNãoVistoQuery()
+    query = createFuncionarioNãoVistoQuery(search_id=True)
     params = (ocupacao, id_usuario)
     rows = db.query(cnx,query, params)
     return rows
