@@ -1,4 +1,7 @@
 import streamlit as st
+import pandas as pd
+import numpy as np
+import plotly_express as px
 from requests import request
 from pathlib import Path
 
@@ -36,10 +39,10 @@ def Home():
     with tabs[2]:
         st.image(image=BASE_DIR + "/Logico.png")
 
-def Consultas():
+def Pesquisa():
     st.markdown('''
-    # Consultas no banco de dados
-    Nessa página, você pode fazer algumas consultas no nosso banco de dados.
+    # Pesquisa
+    Nessa página, você pode fazer algumas pesquisas.
     ''')
     tabs = st.tabs(['Avaliação média de mídia', 
             'Mídias mais populares', 
@@ -47,94 +50,83 @@ def Consultas():
             'Quantidade de mídias por gênero',
             'Funcionário com quem um usuário não interagiu'])
     with tabs[0]:
-        st.markdown('''
-        - Para pesquisar um rank das avaliações médias:
-            - Deixe todos os campos em branco
-        - Para pesquisar pelo ID:
-            - Preencha apenas o campo ID
-        - Para pesquisar pelo nome:
-            - Preencha o tipo do nome (ingles ou romaji)
-            - Preencha o nome da mídia.
-        ''')
-        with st.form("form_media_midia"):
-            id_midia = st.text_input("Digite o ID.")
-            tipo_nome = st.text_input("Digite o tipo de nome.")
-            nome_midia = st.text_input("Digite o nome da mídia.")
+        queryMidia("avaliacao")
+                
+    with tabs[1]:
+        queryMidia("popularidade")
+        
+
+    with tabs[2]:
+        tipo_pesquisa = st.selectbox("Diga o tipo de pesquisa a ser feita: ", ["Nome do Estúdio", "ID"])
+        url = prefix + "/estudio/popularidade"
+        with st.form("form_popular_estudio"):
+            if tipo_pesquisa == "Nome do Estúdio":
+                nome_estudio = st.text_input("Digite o nome do estúdio: ")
+            elif tipo_pesquisa == "ID":
+                id_estudio = st.text_input("Digite o ID do estúdio: ")
             consultar = st.form_submit_button("Consultar")
         if consultar:
-            if id_midia.strip() and nome_midia.strip():
-                st.warning("Digite apenas um dos modelos de pesquisa: ID ou nome.")
-            elif (tipo_nome.strip() and not nome_midia.strip()) or (not tipo_nome.strip() and nome_midia.strip()):
-                st.warning("Para pesquisar pelo nome, deve-se preencher tanto o nome quanto o tipo.")
-
+            if tipo_pesquisa == "ID" and not id_estudio.strip():
+                st.warning("Preencha o ID do estúdio para pesquisar.")
             else:
-                if not id_midia.strip() and not tipo_nome.strip() and not nome_midia.strip():
-                    url = prefix + "/midia/avaliacao"
-                elif id_midia.strip():
-                    url = prefix  + f"/midia/avaliacao/{id_midia}"
+                if tipo_pesquisa == "ID":
+                    url = prefix + f"/estudio/popularidade/{id_estudio}"
+                elif tipo_pesquisa == "Nome do Estúdio" and nome_estudio.strip():
+                    url = prefix + f"/estudio/popularidade/nome/{nome_estudio}"
                 else:
-                    url = prefix + f"/midia/avaliacao/nome/{tipo_nome}/{nome_midia}"
+                    url = prefix + "/estudio/popularidade"
+        resposta = request('GET', url)
+        dados=resposta.json()
 
-                resposta = request('GET', url)
-                dados=resposta.json()
+        if isinstance(dados, dict):
+            dados = [dados]
+        for estudio in dados:
+            with st.container(border=True):
+                st.header(estudio['nome'])
+                st.header(estudio['popularidade'])
 
-                if isinstance(dados, dict):
-                    dados = [dados]
+    with tabs[3]:
+        with st.container(border=True):
+            col1, col2 = st.columns(2)
+            with col1:
+                criaGraficoGenero()
 
-                for midia in dados:
-                    with st.container(border=True):
-                        col1, col2 = st.columns([1, 2])
-                        with col1:
-                            st.image(midia['imagem'])
-                        with col2:
-                            ingles = midia['ingles'] or "-"
-                            romaji = midia['romaji'] or "-"
-
-                            if tipo_nome.strip().lower() == 'ingles':
-                                header = ingles
-                                sub = romaji
-                            else:
-                                header = romaji
-                                sub = ingles
-
-                            st.header(header)
-                            st.caption(sub)
-                            aval = midia['avaliacao']
-                            if aval == None:
-                                aval = "-"
-                            st.header(f"Avaliação média: {aval}")
-                
-        
-    
-    
+            with col2:
+                with st.form("form_genero"):
+                    genero=st.text_input("Digite um gênero para pesquisar: ")
+                    consultar = st.form_submit_button("Consultar")
+                if consultar:
+                    url = prefix + f"/midia/genero/quantidade/{genero}"
+                    resposta = request('GET', url)
+                    dados=resposta.json()
+                    if isinstance(dados, dict):
+                        dados=[dados]
+                    for generos in dados:
+                        st.header(generos['genero'])
+                        st.header(generos['quantidade'])
     
     
     with tabs[4]:
-        st.markdown('''
-        Preencha o campo de ocupação e
-        - Para pesquisar pelo ID: 
-            - Preencha o campo ID 
-        - Para pesquisar pelo nome: 
-            - Preencha o campo nome
-        - Use apenas um dos dois.
-        ''')
+        tipo_pesquisa = st.selectbox("Diga o tipo de pesquisa a ser feita: ", ["Nome do Usuário", "ID"])
         with st.form("form_funcionario_user"):
             ocupacao = st.text_input("Digite a ocupação do funcionário.")
-            id_usuario = st.text_input("Digite o ID do usuário.")
-            nome_usuario = st.text_input("Digite o nome do usuário.")
+            if tipo_pesquisa == "ID":
+                id_usuario = st.text_input("Digite o ID do usuário.")
+            elif tipo_pesquisa == "Nome do Usuário":
+                nome_usuario = st.text_input("Digite o nome do usuário.")
             consultar = st.form_submit_button("Consultar")
         if consultar:
             if not ocupacao.strip():
                 st.warning("Digite uma ocupação.")
 
-            elif not id_usuario.strip() and not nome_usuario.strip():
-                st.warning("Preencha o ID ou o nome para realizar a pesquisa.")
+            elif tipo_pesquisa == "ID" and not id_usuario.strip():
+                st.warning("Preencha o ID para realizar a pesquisa.")
 
-            elif id_usuario.strip() and nome_usuario.strip():
-                st.warning("Preencha apenas um dos campos: ID ou nome.")
+            elif tipo_pesquisa == "Nome do Usuário" and not nome_usuario.strip():
+                st.warning("Preencha o nome para realizar a pesquisa.")
 
             else:
-                if id_usuario.strip():
+                if tipo_pesquisa == "ID":
                     url = prefix + f"/funcionario/{ocupacao}/naoVisto/{id_usuario}"
                 else:
                     url = prefix + f"/funcionario/{ocupacao}/naoVisto/nome/{nome_usuario}"
@@ -148,8 +140,77 @@ def Consultas():
                         st.image(funcionario['imagem'])
                     with col2:
                         st.subheader(funcionario['nome'])
-                        st.caption(f"ID: {funcionario['id']}")
+                        st.caption(funcionario['descricao'])
+
+def queryMidia(tipo:str):
+    tipo_pesquisa = st.selectbox("Selecione a forma de pesquisa: ", ["Nome da Mídia", "ID"], key=f"select_pesquisa_{tipo}")
+    url = prefix + f"/midia/{tipo}"
+    tipo_titulo = "romaji"
+    with st.form(f"form_{tipo}_midia"):
+        if tipo_pesquisa == "Nome da Mídia":
+            col1, col2 = st.columns([1, 4])
+            with col1:
+                tipo_titulo = st.selectbox("Selecione o tipo de título: ", ["romaji", "ingles"], key=f"select_titulo_{tipo}")
+            with col2:
+                nome_midia = st.text_input("Digite o nome da mídia.")
+                
+        elif tipo_pesquisa == "ID":
+            id_midia = st.text_input("Digite o ID.")
+                
+        consultar = st.form_submit_button("Consultar")
+    if consultar:
+        if tipo_pesquisa == "ID" and not id_midia.strip():
+            st.warning("Digite o ID para pesquisar.")
+    
+        else:
+            if tipo_pesquisa == "Nome da Mídia" and not nome_midia.strip():
+                url = prefix + f"/midia/{tipo}"
+            elif tipo_pesquisa == "ID":
+                url = prefix  + f"/midia/{tipo}/{id_midia}"
+                tipo_titulo = "romaji"
+            else:
+                url = prefix + f"/midia/{tipo}/nome/{tipo_titulo}/{nome_midia}"
+    
+    resposta = request('GET', url)
+    dados=resposta.json()
+    
+    if isinstance(dados, dict):
+        dados = [dados]
+    for midia in dados:
+        with st.container(border=True):
+            col1, col2 = st.columns([1, 2])
+            with col1:
+                st.image(midia['imagem'])
+            with col2:
+                ingles = midia['ingles'] or "-"
+                romaji = midia['romaji'] or "-"
+    
+                if tipo_titulo == "ingles":
+                    header = ingles
+                    sub = romaji
+                else:
+                    header = romaji
+                    sub = ingles
+    
+                st.header(header)
+                st.caption(sub)
+                st.caption(midia['descricao'])
+                if tipo == "avaliacao":
+                    aval = midia['avaliacao']
+                    if aval == None:
+                        st.header("-")
+                    else:
+                        aval = float(aval)
+                        st.header(f"{aval:.2f}/100.00")
+                elif tipo == "popularidade":
+                    st.header(f"{midia['popularidade']}")
+
+@st.cache_data
+def criaGraficoGenero():
+    df = pd.read_json(prefix + "/midia/genero/quantidade")
+    grafico = px.pie(df, values="quantidade", names="genero", title="Quantidade de Mídias por Gênero")
+    st.plotly_chart(grafico, use_container_width=True)
 
 
-pages = st.navigation([Home, Consultas])
+pages = st.navigation([Home, Pesquisa])
 pages.run()
