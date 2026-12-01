@@ -1,6 +1,5 @@
-
 def createAvaliacaoMidiaQuery(ranque:bool=False, search_id:bool=False, search_nome:str=''):
-    base =  """select id, ingles, romaji, imagem, avg(avaliacao) as avaliacao
+    base =  """select id, ingles, romaji, imagem, descricao, avg(avaliacao) as avaliacao
                     from midia
                         left join lista on id=lista.id_midia
                         join titulo on id=titulo.id_midia"""
@@ -18,7 +17,7 @@ def createAvaliacaoMidiaQuery(ranque:bool=False, search_id:bool=False, search_no
 
 
 def createPopularidadeMidiaQuery(ranque:bool=False, search_id:bool=False, search_nome:str=''):
-    base = """select id, ingles, romaji, imagem, count(id) as popularidade
+    base = """select id, ingles, romaji, imagem, descricao, count(id) as popularidade
                     from midia
                         join lista on id=lista.id_midia
                         join titulo on id=titulo.id_midia"""
@@ -75,14 +74,13 @@ def createFuncionarioNãoVistoQuery(search_id:bool=False, search_nome:bool=False
     if search_id:
         inner += " where usuario.id=%s"
     if search_nome:
-        inner += " where usuario.nome like %s"
+        inner += " where usuario.nome = %s"
     
-    base = f""" select distinct funcionario.id as id, nome, ocupacao, imagem
+    base = f""" select distinct funcionario.id as id, nome, ocupacao, imagem, descricao
                     from funcionario
                         join trabalho on funcionario.id=trabalho.id_funcionario
                         join ocupacao on funcionario.id=ocupacao.id_funcionario
                     where ocupacao=%s
                         and id_midia not in ({inner})
-                    order by nome;
-            """
+                    order by nome;"""
     return base
