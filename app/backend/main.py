@@ -36,7 +36,15 @@ async def avaliacaoMidia(id_midia:int):
     params = (id_midia,)
     rows = db.query(cnx,query, params)
     row = rows[0]
-    return rows[0]
+    return row
+
+@app.get("/midia/avaliacao/nome/{tipo}/{nome}", tags=['midia', 'parametrizado', 'ranque'], response_model=list[AvaliacaoMidia])
+async def avaliacaoMidiaPorNome(tipo:str, nome:str):
+    """Avaliação média de uma mídia, incluindo os nunca listados, buscando pelo nome"""
+    query = createAvaliacaoMidiaQuery(search_nome=tipo)
+    params = ("%"+nome+"%",)
+    rows = db.query(cnx,query, params)
+    return rows
 
 
 # Outra possibilidade, que mistura os dois:
@@ -69,6 +77,14 @@ async def raquePopularidadeMidias(id_midia:int):
     rows = db.query(cnx,query, params)
     row = rows[0]
     return row
+
+@app.get("/midia/popularidade/nome/{tipo}/{nome}", tags=['midia', 'parametrizado', 'ranque'], response_model=list[PopularidadeMidia])
+async def raquePopularidadeMidiasPorNome(tipo:str, nome:str):
+    """Ranqueamento das mídias mais populares por nome"""
+    query = createPopularidadeMidiaQuery(search_nome=tipo)
+    params = ("%"+nome+"%", )
+    rows = db.query(cnx,query, params)
+    return rows
     
 
 @app.get("/estudio/popularidade", tags=['midia', 'ranque'], response_model=list[PopularidadeEstudio])
@@ -79,12 +95,20 @@ async def ranquePopularidadeEstudio():
     return rows
 
 @app.get("/estudio/popularidade/{id_estudio}", tags=['midia', 'parametrizado'], response_model=PopularidadeEstudio)
-async def ranquePopularidadeEstudio(id_estudio):
+async def ranquePopularidadeEstudio(id_estudio:int):
     """Ranqueamento dos estúdios mais populares"""
     query = createPopularidadeEstudioQuery(search_id=True)
     params = (id_estudio,)
     rows = db.query(cnx,query, params)
     return rows[0]
+
+@app.get("/estudio/popularidade/nome/{nome}", tags=['midia', 'ranque', 'parametrizado'], response_model=list[PopularidadeEstudio])
+async def ranquePopularidadeEstudioPorNome(nome:str):
+    """Ranqueamento dos estúdios mais populares por nome"""
+    query = createPopularidadeEstudioQuery(search_nome=True)
+    params = ("%"+nome+"%",)
+    rows = db.query(cnx,query, params)
+    return rows
 
 
 @app.get("/midia/genero/quantidade", tags=['midia', 'genero', 'ranque'], response_model=list[Genero])
@@ -105,7 +129,16 @@ async def quantidadePorGenero(nome_genero:str):
 
 @app.get("/funcionario/{ocupacao}/naoVisto/{id_usuario}", tags=['funcionario', 'parametrizado'], response_model=list[Funcionario])
 async def funcionarioNaoVisto(id_usuario:int, ocupacao:str):
+    """Encontra todos os funcionario de uma dada ocupação cujo nenhum dos trabalhos está na lista do usuário"""
     query = createFuncionarioNãoVistoQuery()
     params = (ocupacao, id_usuario)
+    rows = db.query(cnx,query, params)
+    return rows
+
+@app.get("/funcionario/{ocupacao}/naoVisto/nome/{nome}", tags=['funcionario', 'parametrizado'], response_model=list[Funcionario])
+async def funcionarioNaoVistoPorNome(nome:str, ocupacao:str):
+    """Encontra todos os funcionario de uma dada ocupação cujo nenhum dos trabalhos está na lista do usuário, identificado por nome"""
+    query = createFuncionarioNãoVistoQuery(search_nome=True)
+    params = (ocupacao, nome)
     rows = db.query(cnx,query, params)
     return rows
