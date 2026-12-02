@@ -21,34 +21,58 @@ def Home():
             'Modelo Conceitual', 
             'Modelo Lógico'])
     with tabs[0]:
-        st.markdown('''
-        # Anilista
-        O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada à grafo, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar.
-        ''')
-        anilist, graphql = st.columns(2)
-        with anilist:
-            st.image(BASE_DIR + "/anilist.png", width=100, caption= "Anilist")
-            st.markdown('''
-            # Anilista
-            O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada à grafo, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar.
-            ''')
-        with graphql:
-            st.image(BASE_DIR + "/graphql.png", width=100, caption= "Graphql")
+        st.header("AniLista")
+        st.image(image=BASE_DIR+"/app/imgs/banner.png",
+                    width="stretch")
+        st.markdown("## Descrição")
+        cols = st.columns([7,2])
+        with cols[0]:
+            st.write("O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada à grafo, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar.")
+        with cols[1]:
+            anilist, graphql = st.columns(2)
+            with anilist:
+                st.image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkWogY4eqeGObEl13WR4stfTgI5EXegD0Ar9sKMUQciw&s=10", width=100, caption= "Anilist")
+            with graphql:
+                st.image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEss89SbhYiX-ZNqoRq6DT15Rc9xzPAdwxqzaMJsUkoA&s=10", width=100, caption= "Graphql")
+        
+
+        # with cols[0]:
+        st.markdown("### Ferramentas")
+        backendCol, frontendCol = st.columns(2, vertical_alignment="center")
+        with backendCol:
+            st.markdown("#### Backend")
+            fastapi, mysql = st.columns(2, vertical_alignment="center")
+            with fastapi:
+                st.markdown(" ##### FastAPI")  
+                st.image("https://www.jetbrains.com/guide/assets/fastapi-6837327b.svg", width=100, caption= "FastAPI")
+            with mysql:
+                st.markdown(" ##### mysql.connector") 
+                st.image("https://mysqlconnector.net/img/icons/android-icon-192x192.png", width=100, caption= "mysql.connector")
+        with frontendCol:
+            st.markdown("#### Frontend")
+            streamlit, req = st.columns(2, vertical_alignment="center")
+            with streamlit:
+                st.markdown(" ##### Streamlit") 
+                st.image("https://images.seeklogo.com/logo-png/44/2/streamlit-logo-png_seeklogo-441815.png", width=100, caption= "Streamlit")
+            with req:
+                st.markdown(" ##### Requests") 
+                st.image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDYc9_MMZZ3bibB59bvjrF-NuKdSOgyr49MxHeyAyLqAr-zohUroMMVEDK&s=10", width=100, caption= "Requests")
+
+        #     frontend: streamlit e requests   
+        #     ### Links:
+        #     Estes são os link do banco de dados original: https://anilist.co/home e sua documentação: https://docs.anilist.co/reference/
+        # ''')
+
         st.markdown('''
         ### Equipe:  
         Caio Henrique, Cláudio Eduardo, Evandro Rhari e Pedro Binoto 
-        ### Ferramentas:  
-        Backend: fastapi e mysql.connector   
-        frontend: streamlit e requests   
-        ### Links:
-        Estes são os link do banco de dados original: https://anilist.co/home e sua documentação: https://docs.anilist.co/reference/
         ''')
     with tabs[1]:
         st.title("Modelo Conceitual")
-        st.image(image=BASE_DIR + "/Conceitual.png")
+        st.image(image=BASE_DIR + "/app/imgs/Conceitual.png")
     with tabs[2]:
         st.title("Modelo Lógico")
-        st.image(image=BASE_DIR + "/Logico.png")
+        st.image(image=BASE_DIR + "/app/imgs/Logico.png")
 
 def Pesquisa():
     st.markdown('''
