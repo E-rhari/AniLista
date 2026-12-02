@@ -84,16 +84,18 @@ def Pesquisa():
             with st.container(border=True):
                 st.header(estudio['nome'])
                 st.header(estudio['popularidade'])
+                
+                
 
     with tabs[3]:
         with st.container(border=True):
             col1, col2 = st.columns(2)
             with col1:
-                criaGraficoGenero()
+                df = criaGraficoGenero()
 
             with col2:
                 with st.form("form_genero"):
-                    genero=st.text_input("Digite um gênero para pesquisar: ")
+                    genero=st.selectbox("Escolha o gênero a ser pesquisado: ", df['genero'])
                     consultar = st.form_submit_button("Consultar")
                 if consultar:
                     url = prefix + f"/midia/genero/quantidade/{genero}"
@@ -102,8 +104,8 @@ def Pesquisa():
                     if isinstance(dados, dict):
                         dados=[dados]
                     for generos in dados:
-                        st.header(generos['genero'])
-                        st.header(generos['quantidade'])
+                        st.markdown(f'<p style="font-size: 50px;">{generos['genero']} - {generos['quantidade']}</p>', unsafe_allow_html=True)
+                        
     
     
     with tabs[4]:
@@ -140,7 +142,7 @@ def Pesquisa():
                         st.image(funcionario['imagem'])
                     with col2:
                         st.subheader(funcionario['nome'])
-                        st.caption(funcionario['descricao'])
+                        st.markdown(funcionario['descricao'])
 
 def queryMidia(tipo:str):
     tipo_pesquisa = st.selectbox("Selecione a forma de pesquisa: ", ["Nome da Mídia", "ID"], key=f"select_pesquisa_{tipo}")
@@ -194,7 +196,7 @@ def queryMidia(tipo:str):
     
                 st.header(header)
                 st.caption(sub)
-                st.caption(midia['descricao'])
+                st.markdown(midia['descricao'])
                 if tipo == "avaliacao":
                     aval = midia['avaliacao']
                     if aval == None:
@@ -209,7 +211,8 @@ def queryMidia(tipo:str):
 def criaGraficoGenero():
     df = pd.read_json(prefix + "/midia/genero/quantidade")
     grafico = px.pie(df, values="quantidade", names="genero", title="Quantidade de Mídias por Gênero")
-    st.plotly_chart(grafico, use_container_width=True)
+    st.plotly_chart(grafico, width="stretch")
+    return df
 
 
 pages = st.navigation([Home, Pesquisa])
