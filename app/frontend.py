@@ -25,6 +25,15 @@ def Home():
         # Anilista
         O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada à grafo, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar.
         ''')
+        anilist, graphql = st.columns(2)
+        with anilist:
+            st.image(BASE_DIR + "/anilist.png", width=100, caption= "Anilist")
+            st.markdown('''
+            # Anilista
+            O projeto foi desenvolvido a partir do banco de dados da **Anilist** que é baseado no **GraphQL**, uma linguagem de busca orientada à grafo, ou seja não usa **SQL**. O nosso objetivo foi fazer um recorte deste banco de dados, coletando uma parcela dos dados já armazenados e modelando somente as relações que consideramos importante utilizar.
+            ''')
+        with graphql:
+            st.image(BASE_DIR + "/graphql.png", width=100, caption= "Graphql")
         st.markdown('''
         ### Equipe:  
         Caio Henrique, Cláudio Eduardo, Evandro Rhari e Pedro Binoto 
@@ -35,8 +44,10 @@ def Home():
         Estes são os link do banco de dados original: https://anilist.co/home e sua documentação: https://docs.anilist.co/reference/
         ''')
     with tabs[1]:
+        st.title("Modelo Conceitual")
         st.image(image=BASE_DIR + "/Conceitual.png")
     with tabs[2]:
+        st.title("Modelo Lógico")
         st.image(image=BASE_DIR + "/Logico.png")
 
 def Pesquisa():
@@ -102,7 +113,7 @@ def Pesquisa():
                     if isinstance(dados, dict):
                         dados=[dados]
                     for generos in dados:
-                        st.header(generos['genero'])
+                        st.header(generos['genero'], )
                         st.header(generos['quantidade'])
     
     
