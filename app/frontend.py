@@ -43,7 +43,7 @@ def Home():
             st.markdown("#### Backend")
             fastapi, mysql = st.columns(2, vertical_alignment="center")
             with fastapi:
-                st.markdown(" ##### FastAPI")  
+                st.markdown(" ##### FastAPI")
                 st.image("https://www.jetbrains.com/guide/assets/fastapi-6837327b.svg", width=100, caption= "FastAPI")
             with mysql:
                 st.markdown(" ##### mysql.connector") 
@@ -172,12 +172,12 @@ def Pesquisa():
             dados=resposta.json()
             for funcionario in dados:
                 with st.container(border=True):
-                    col1, col2 = st.columns([1, 2])
+                    col1, col2 = st.columns([1, 2], vertical_alignment="center")
                     with col1:
                         st.image(funcionario['imagem'])
                     with col2:
                         st.subheader(funcionario['nome'])
-                        st.markdown(funcionario['descricao'])
+                        st.markdown(funcionario['descricao'], unsafe_allow_html=True)
 
 def queryMidia(tipo:str):
     tipo_pesquisa = st.selectbox("Selecione a forma de pesquisa: ", ["Nome da Mídia", "ID"], key=f"select_pesquisa_{tipo}")
@@ -215,7 +215,7 @@ def queryMidia(tipo:str):
         dados = [dados]
     for midia in dados:
         with st.container(border=True):
-            col1, col2 = st.columns([1, 2])
+            col1, col2 = st.columns([1, 2], vertical_alignment="center")
             with col1:
                 st.image(midia['imagem'])
             with col2:
@@ -231,7 +231,7 @@ def queryMidia(tipo:str):
     
                 st.header(header)
                 st.caption(sub)
-                st.markdown(midia['descricao'])
+                st.markdown(midia['descricao'], unsafe_allow_html=True)
                 if tipo == "avaliacao":
                     aval = midia['avaliacao']
                     if aval == None:
