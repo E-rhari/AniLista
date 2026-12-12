@@ -49,12 +49,14 @@ E pronto. Para testar, acesse `http://127.0.0.1:8000/status` ou `http://127.0.0.
 
 #### MySQL
 
-É preciso ter um servidor MySQL rodando com a conta `'api'@'localhost'` com senha `'MinhaCobraEFumante'`. Não tenho certeza de como executar o servidor MySQL no Windows, mas no Linux pode ser um dos dois comandos, dependendo se você usa MySQL ou MariaDB.
+É preciso ter um servidor MySQL rodando com a conta `'api'@'localhost'` com senha `'MinhaCobraEFumante'`. 
+- No Windows, basta criar o usuário.
+- No Linux, execute um dos dois comandos a seguir, dependendo se você usa MySQL ou MariaDB.
 
-```bash
-sudo systemctl start mariadb
-sudo systemctl start mysql
-```
+    ```bash
+    sudo systemctl start mariadb
+    sudo systemctl start mysql
+    ```
 
 Para criar o usuario, siga os passos:
 1. Baixe o [banco da AniLista](https://drive.google.com/file/d/12wiiygvLZ84EcYmIUlnwfJtybZvMfjWT/view?usp=drive_link) e o execute na sua máquina.
@@ -65,6 +67,16 @@ Para criar o usuario, siga os passos:
 3. Dê os privilégios necessários para o uso da API
     ```sql
     grant privileges SELECT on Anilista.* to 'api'@'localhost';
+    ```
+
+#### Frontend
+
+Para executar o frontend e visualizar a aplicação, siga as instruções a seguir:
+
+1. Vá para o diretório `/app`
+2. Execute o comando 
+    ```bash
+    streamlit run frontend.py
     ```
 
 
