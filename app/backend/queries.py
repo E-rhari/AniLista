@@ -26,7 +26,7 @@ def createPopularidadeMidiaQuery(ranque:bool=False, search_id:bool=False, search
     if search_nome in ['ingles', 'romaji']:
         base += f" where {search_nome} like %s"
     if ranque or search_nome:
-        base += """ group by lista.id_midia
+        base += """ group by id
                     order by popularidade desc"""
     base += ";"
     return base
